@@ -1,0 +1,53 @@
+[
+  {
+    "id": "acordar",
+    "character": "protagonist",
+    "lines": [
+      { "text": "..." },
+      { "text": "Água. Preciso de água." },
+      { "text": "*(Abre a torneira. Nada.)*" },
+      { "text": "Ótimo. Ótimo, ótimo, ótimo." }
+    ]
+  },
+  {
+    "id": "encontro_piper",
+    "character": "piper",
+    "lines": [
+      { "text": "Ei. Você também tá sem água?" },
+      {
+        "text": "Avisei o condomínio mês passado. A bomba tá com defeito. Mas quem ouve técnico, né?",
+        "choices": [
+          { "text": "Você sabe consertar?", "next": "piper_conserto" },
+          { "text": "Por que ninguém resolveu?", "next": "piper_motivo" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "piper_conserto",
+    "character": "piper",
+    "lines": [
+      { "text": "Sei, sim. Mas preciso de uma bomba nova." },
+      { "text": "Tem uma loja de materiais hidráulicos na Rua das Mangueiras. Eles devem ter." },
+      { "text": "O problema é que eles não vendem sem nota da prefeitura. Regulamentação nova." },
+      { "text": "...", "next_dialogue": "protagonist_reacao_loja" }
+    ]
+  },
+  {
+    "id": "protagonist_reacao_loja",
+    "character": "protagonist",
+    "lines": [
+      { "text": "Claro. Claro que precisaria de nota da prefeitura." },
+      { "text": "Tudo bem. Vou lá." }
+    ]
+  },
+  {
+    "id": "piper_motivo",
+    "character": "piper",
+    "lines": [
+      { "text": "Porque o síndico disse que ia 'verificar a situação'." },
+      { "text": "Isso foi há três semanas." },
+      { "text": "Aqui no bairro as coisas funcionam assim.", "next_dialogue": "encontro_piper" }
+    ]
+  }
+]
