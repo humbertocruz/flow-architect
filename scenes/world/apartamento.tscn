@@ -10,6 +10,9 @@ vertices = PackedVector2Array(744.27344, 370.1797, 822.1328, 367.39063, 821.75, 
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(0, 2, 3), PackedInt32Array(4, 0, 3, 5), PackedInt32Array(6, 7, 8, 9), PackedInt32Array(10, 11, 12, 13), PackedInt32Array(14, 13, 12), PackedInt32Array(14, 12, 15), PackedInt32Array(16, 17, 18, 19, 20, 6), PackedInt32Array(19, 14, 15, 21, 22, 20), PackedInt32Array(23, 24, 25, 5, 3), PackedInt32Array(26, 23, 3, 21), PackedInt32Array(21, 3, 22), PackedInt32Array(9, 16, 6), PackedInt32Array(9, 8, 27)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(233, 232, 315, 233, 309, 442, 309, 442, 528, 451, 556, 452, 554, 279, 606, 273, 617, 233, 663, 233, 670, 309, 713, 314, 749, 360, 833, 357, 831, 382, 602, 385, 599, 574, 565, 613, 578, 669, 759, 666, 757, 760, 636, 756, 595, 706, 482, 705, 246, 703, 246, 603, 413, 600, 418, 468, 231, 458)])
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_torneira"]
+size = Vector2(40, 40)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_6dgnl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_64kp2"]
@@ -29,11 +32,13 @@ navigation_polygon = SubResource("NavigationPolygon_64kp2")
 position = Vector2(180, 480)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Torneira" unique_id=1380697275]
+shape = SubResource("RectangleShape2D_torneira")
 
 [node name="Label" type="Label" parent="Interactables/Torneira" unique_id=924738009]
-offset_left = -30.0
-offset_top = -24.0
+offset_left = -36.0
+offset_top = 173.0
 offset_right = 30.0
+offset_bottom = 197.0
 text = "Torneira"
 horizontal_alignment = 1
 
@@ -49,7 +54,6 @@ shape = SubResource("CapsuleShape2D_64kp2")
 [node name="DialogueBox" parent="." unique_id=1753132666 instance=ExtResource("2")]
 
 [node name="PipePuzzle" parent="." unique_id=78643958 instance=ExtResource("4")]
-groups = ["pipe_puzzle"]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2146438217]
 position = Vector2(512, 512)
