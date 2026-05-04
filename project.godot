@@ -23,6 +23,14 @@ DialogueManager="*res://scripts/dialogue_manager.gd"
 
 3d/physics_engine="Jolt Physics"
 
+[display]
+
+window/size/viewport_width=1024
+window/size/viewport_height=1024
+window/size/resizable=false
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
 [rendering]
 
 rendering_device/driver.windows="d3d12"

@@ -23,6 +23,7 @@ size = Vector2(40, 40)
 [node name="Background" type="Sprite2D" parent="." unique_id=81021534]
 position = Vector2(512, 512)
 texture = ExtResource("3")
+centered = true
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1324503853]
 navigation_polygon = SubResource("NavigationPolygon_64kp2")
