@@ -39,11 +39,12 @@ func open(puzzle_path: String) -> void:
 		return
 	_data = JSON.parse_string(file.get_as_text())
 	_solved = false
-	_build_grid()
 	title_label.text    = _data.get("title", "")
 	subtitle_label.text = _data.get("subtitle", "")
 	status_label.text   = ""
 	show()
+	# build depois do show para panel.size estar correto
+	call_deferred("_build_grid")
 
 func _build_grid() -> void:
 	for child in grid_root.get_children():
