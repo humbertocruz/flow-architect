@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/npc.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/piper.png" id="2"]
+
+[node name="Piper" type="Node2D"]
+script = ExtResource("1")
+dialogue_id = "encontro_piper"
+dialogue_file = "ep1_intro"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+scale = Vector2(0.3, 0.3)
+
+[node name="InteractionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -20.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+text = "Piper"
+horizontal_alignment = 1
