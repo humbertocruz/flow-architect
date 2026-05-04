@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/quarto.jpg" id="3"]
+
+[node name="Apartamento" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(512, 512)
+texture = ExtResource("3")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Torneira" type="Area2D" parent="Interactables"]
+position = Vector2(180, 480)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Torneira"]
+
+[node name="Label" type="Label" parent="Interactables/Torneira"]
+offset_left = -30.0
+offset_top = -24.0
+offset_right = 30.0
+text = "Torneira"
+horizontal_alignment = 1
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(380, 520)
+
+[node name="DialogueBox" parent="." instance=ExtResource("2")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(512, 512)
