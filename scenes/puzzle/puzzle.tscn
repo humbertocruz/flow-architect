@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dc2kg7d5xcjtt"]
+
+[node name="Puzzle" type="Node2D" unique_id=2067470960]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=860575236]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.9647059, 0.972549, 0.9843137, 1)
+
+[node name="Grid" type="Node2D" parent="." unique_id=536864259]
+
+[node name="PipeTile" type="Node2D" parent="." unique_id=1064769821]
