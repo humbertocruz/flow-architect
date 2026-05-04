@@ -3,13 +3,15 @@ extends CharacterBody2D
 const SPEED = 150.0
 
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
-@onready var sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D \
-	if has_node("AnimatedSprite2D") else get_node_or_null("AnimatedSprite2D2") as AnimatedSprite2D
+var sprite: AnimatedSprite2D
 
 var is_moving := false
 var click_indicator: Node2D
 
 func _ready() -> void:
+	sprite = get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+	if sprite == null:
+		sprite = get_node_or_null("AnimatedSprite2D2") as AnimatedSprite2D
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 
 func _unhandled_input(event: InputEvent) -> void:
