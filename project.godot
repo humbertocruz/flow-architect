@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Flow Architect"
-run/main_scene="uid://dc2kg7d5xcjtt"
+run/main_scene="uid://r0wuxmbupbak"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
