@@ -73,7 +73,7 @@ func _draw() -> void:
 	if type == Type.EMPTY:
 		return
 
-	var pipe_col := Color(0.25, 0.65, 1.0) if has_water else Color(0.12, 0.35, 0.65)
+	var pipe_col: Color = Color(0.25, 0.65, 1.0) if has_water else Color(0.12, 0.35, 0.65)
 	var ends := {
 		"N": Vector2(c.x, 0.0),
 		"E": Vector2(sz,  c.y),

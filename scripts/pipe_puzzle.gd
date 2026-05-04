@@ -166,7 +166,7 @@ func _clear_water() -> void:
 			tile.set_water(false)
 
 func _animate_water() -> void:
-	var path := _get_connected_path()
+	var path: Array = _get_connected_path()
 	if path.is_empty():
 		return
 	path.reverse()
@@ -192,8 +192,8 @@ func _on_solved() -> void:
 
 func _finish() -> void:
 	hide()
-	var dlg_id   := _data.get("on_solved_dialogue", "")
-	var dlg_file := _data.get("on_solved_dialogue_file", "")
+	var dlg_id: String   = _data.get("on_solved_dialogue", "")
+	var dlg_file: String = _data.get("on_solved_dialogue_file", "")
 	if dlg_id != "":
 		DialogueManager.start(dlg_id, dlg_file)
 
