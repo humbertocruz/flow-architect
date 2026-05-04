@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cxnke7soyffaf" path="res://assets/sprites/quarto.jpg" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/puzzle/pipe_puzzle.tscn" id="4"]
 [ext_resource type="Script" uid="uid://d1iu3sml8xjli" path="res://scripts/torneira.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="6"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_64kp2"]
 vertices = PackedVector2Array(744.27344, 370.1797, 822.1328, 367.39063, 821.75, 372.10938, 592.15625, 375.1328, 707.6875, 323.4375, 660.78906, 318, 570.09375, 679.1328, 748.77344, 676.1719, 747.21094, 749.6719, 599.77344, 696.03906, 242.90625, 242.11719, 304.70313, 242.86719, 298.71875, 451.59375, 241.07813, 448.52344, 428.3672, 458.53906, 527.6172, 460.9922, 482.09375, 695, 256, 693.0781, 256, 612.8203, 422.6328, 609.8281, 554.10156, 610.28125, 566.1172, 462.3672, 589.0469, 570.1797, 613.85156, 282.15625, 624.6172, 243, 653.8828, 243, 564.10156, 287.89063, 640.8594, 746.14844)
@@ -13,6 +14,9 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(233, 232, 315, 233, 309
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_torneira"]
 size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_porta"]
+size = Vector2(60, 80)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6dgnl"]
 
@@ -57,8 +61,21 @@ shape = SubResource("CapsuleShape2D_64kp2")
 [node name="DialogueBox" parent="." unique_id=1753132666 instance=ExtResource("2")]
 visible = false
 
+[node name="Porta" type="Area2D" parent="Interactables"]
+position = Vector2(390, 760)
+script = ExtResource("6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Porta"]
+shape = SubResource("RectangleShape2D_porta")
+
+[node name="Label" type="Label" parent="Interactables/Porta"]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 60.0
+text = "Saída"
+
 [node name="PipePuzzle" parent="." unique_id=78643958 instance=ExtResource("4")]
 groups = ["pipe_puzzle"]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2146438217]
-position = Vector2(512, 512)
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2146438217]
+position = Vector2(0, 0)

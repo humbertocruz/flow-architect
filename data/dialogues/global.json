@@ -1,0 +1,56 @@
+[
+  {
+    "id": "sair_confirmacao",
+    "type": "linear",
+    "character": "protagonist",
+    "lines": [
+      {
+        "text": "Sair do apartamento?",
+        "choices": [
+          { "text": "Sim. Vou resolver isso.", "next": "sair_sim" },
+          { "text": "Agora não.", "next": "sair_nao" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sair_sim",
+    "type": "linear",
+    "character": "protagonist",
+    "on_finish_action": "change_scene:res://scenes/world/rua.tscn",
+    "lines": [
+      { "text": "Tudo bem. Vamos lá." }
+    ]
+  },
+  {
+    "id": "sair_nao",
+    "type": "linear",
+    "character": "protagonist",
+    "lines": [
+      { "text": "Ainda não." }
+    ]
+  },
+  {
+    "id": "voltar_confirmacao",
+    "type": "linear",
+    "character": "protagonist",
+    "lines": [
+      {
+        "text": "Voltar para o apartamento?",
+        "choices": [
+          { "text": "Sim.", "next": "voltar_sim" },
+          { "text": "Agora não.", "next": "sair_nao" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "voltar_sim",
+    "type": "linear",
+    "character": "protagonist",
+    "on_finish_action": "change_scene:res://scenes/world/apartamento.tscn",
+    "lines": [
+      { "text": "Vou dar uma olhada lá em cima." }
+    ]
+  }
+]

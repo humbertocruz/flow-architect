@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/characters/piper.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_volta"]
+size = Vector2(60, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piper"]
+size = Vector2(40, 60)
+
+[node name="Rua" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+color = Color(0.06, 0.1, 0.22)
+size = Vector2(1024, 1024)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="PortaApartamento" type="Area2D" parent="Interactables"]
+position = Vector2(100, 500)
+script = ExtResource("4")
+confirm_dialogue = "voltar_confirmacao"
+dialogue_file = "global"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/PortaApartamento"]
+shape = SubResource("RectangleShape2D_volta")
+
+[node name="Label" type="Label" parent="Interactables/PortaApartamento"]
+offset_left = -30.0
+offset_top = -24.0
+offset_right = 70.0
+text = "Apartamento"
+
+[node name="Piper" parent="." instance=ExtResource("3")]
+position = Vector2(500, 400)
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(200, 500)
+
+[node name="DialogueBox" parent="." instance=ExtResource("2")]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, 0)

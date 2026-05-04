@@ -39,7 +39,14 @@ func show_dialogue(data: Dictionary) -> void:
 
 func _on_linear_finished() -> void:
 	hide()
+	_execute_action(_current_data.get("on_finish_action", ""))
 	DialogueManager.finish()
+
+func _execute_action(action: String) -> void:
+	if action == "":
+		return
+	if action.begins_with("change_scene:"):
+		get_tree().change_scene_to_file(action.substr(13))
 
 # --- Topic Menu ---
 
