@@ -22,6 +22,7 @@ var _tween: Tween
 
 func _ready() -> void:
 	DialogueManager.register_box(self)
+	panel.gui_input.connect(_on_panel_input)
 	hide()
 
 # --- Ponto de entrada ---
@@ -160,9 +161,7 @@ func _play_murmur() -> void:
 
 # --- Input ---
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
-		return
+func _on_panel_input(event: InputEvent) -> void:
 	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		return
 	match _state:
@@ -171,12 +170,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				_tween.kill()
 			text_label.text = _full_text
 			_on_typing_done()
-			get_viewport().set_input_as_handled()
 		State.WAITING:
 			_state = State.IDLE
 			continue_hint.visible = false
 			_advance_queue()
-			get_viewport().set_input_as_handled()
 
 func _clear_choices() -> void:
 	for child in choices_container.get_children():
