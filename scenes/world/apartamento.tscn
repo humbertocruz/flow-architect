@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/quarto.jpg" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/puzzle/pipe_puzzle.tscn" id="4"]
 
 [node name="Apartamento" type="Node2D"]
 
@@ -30,6 +31,9 @@ horizontal_alignment = 1
 position = Vector2(380, 520)
 
 [node name="DialogueBox" parent="." instance=ExtResource("2")]
+
+[node name="PipePuzzle" parent="." instance=ExtResource("4")]
+groups = ["pipe_puzzle"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(512, 512)

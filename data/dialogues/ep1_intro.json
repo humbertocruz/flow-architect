@@ -7,7 +7,20 @@
       { "text": "..." },
       { "text": "Água. Preciso de água." },
       { "text": "*(Abre a torneira. Nada.)*" },
-      { "text": "Ótimo. Ótimo, ótimo, ótimo." }
+      { "text": "Ótimo. Ótimo, ótimo, ótimo." },
+      { "text": "*(Olha embaixo da pia. Um cano torto.)*" },
+      { "text": "Ah. Esse eu consigo resolver." }
+    ]
+  },
+  {
+    "id": "pia_consertada",
+    "type": "linear",
+    "character": "protagonist",
+    "lines": [
+      { "text": "Pronto. Consertei o cano." },
+      { "text": "*(Abre a torneira. Nada.)*" },
+      { "text": "..." },
+      { "text": "O problema é maior." }
     ]
   },
   {

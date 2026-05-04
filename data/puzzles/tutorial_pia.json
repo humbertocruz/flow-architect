@@ -1,0 +1,15 @@
+{
+  "id": "tutorial_pia",
+  "title": "Conserte o cano da pia",
+  "subtitle": "Clique nos canos para girá-los. Conecte a entrada até a torneira.",
+  "cols": 4,
+  "rows": 3,
+  "tile_size": 96,
+  "on_solved_dialogue": "pia_consertada",
+  "on_solved_dialogue_file": "ep1_intro",
+  "tiles": [
+    ["empty",       {"type":"elbow","rotation":0}, {"type":"elbow","rotation":1}, "empty" ],
+    [{"type":"source","rotation":0,"fixed":true}, {"type":"elbow","rotation":2}, {"type":"elbow","rotation":3}, {"type":"sink","rotation":0,"fixed":true}],
+    ["empty",       "empty",                       "empty",                       "empty" ]
+  ]
+}
