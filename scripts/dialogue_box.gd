@@ -14,6 +14,7 @@ enum State { IDLE, TYPING, WAITING, TOPIC_MENU }
 
 var _state: State = State.IDLE
 var _current_data: Dictionary = {}
+var _current_line: Dictionary = {}
 var _queue: Array = []        # linhas pendentes na sessão atual
 var _available_topics: Array = []
 var _after_queue_callback: Callable
@@ -47,6 +48,10 @@ func _execute_action(action: String) -> void:
 		return
 	if action.begins_with("change_scene:"):
 		get_tree().change_scene_to_file(action.substr(13))
+	elif action.begins_with("call_group:"):
+		var parts = action.substr(11).split(":")
+		if parts.size() == 2:
+			get_tree().call_group(parts[0], parts[1])
 
 # --- Topic Menu ---
 
@@ -123,6 +128,7 @@ func _advance_queue() -> void:
 		_after_queue_callback.call()
 		return
 	var line: Dictionary = _queue.pop_front()
+	_current_line = line
 	var char_id = line.get("character", _current_data.get("character", ""))
 	var char_data = DialogueManager.get_character(char_id)
 	_setup_portrait(char_data)
@@ -157,8 +163,28 @@ func _reveal_char(text: String, index: int) -> void:
 		_play_murmur()
 
 func _on_typing_done() -> void:
-	_state = State.WAITING
-	continue_hint.visible = true
+	var choices: Array = _current_line.get("choices", [])
+	if choices.size() > 0:
+		_state = State.TOPIC_MENU
+		_show_line_choices(choices)
+	else:
+		_state = State.WAITING
+		continue_hint.visible = true
+
+func _show_line_choices(choices: Array) -> void:
+	_clear_choices()
+	continue_hint.visible = false
+	for choice in choices:
+		var btn = CHOICE_BUTTON_SCENE.instantiate()
+		btn.text = choice.get("text", "")
+		btn.pressed.connect(_on_line_choice_selected.bind(choice))
+		choices_container.add_child(btn)
+
+func _on_line_choice_selected(choice: Dictionary) -> void:
+	_clear_choices()
+	var next_id: String = choice.get("next", "")
+	if next_id != "":
+		DialogueManager.next(next_id)
 
 func _play_murmur() -> void:
 	if murmur_player.stream == null:

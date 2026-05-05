@@ -48,10 +48,7 @@ func _update_animation(vel: Vector2) -> void:
 		return
 	if vel.x != 0:
 		sprite.flip_h = vel.x < 0
-	if abs(vel.y) > abs(vel.x):
-		_play_animation("walk_up" if vel.y < 0 else "walk_down")
-	else:
-		_play_animation("walk_side")
+	_play_animation("walk_side")
 
 func _play_animation(anim: String) -> void:
 	if not sprite or not sprite.sprite_frames:

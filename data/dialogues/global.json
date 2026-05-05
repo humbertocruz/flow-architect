@@ -17,7 +17,7 @@
     "id": "sair_sim",
     "type": "linear",
     "character": "protagonist",
-    "on_finish_action": "change_scene:res://scenes/world/rua.tscn",
+    "on_finish_action": "call_group:world_transition:go_outside",
     "lines": [
       { "text": "Tudo bem. Vamos lá." }
     ]
@@ -48,7 +48,7 @@
     "id": "voltar_sim",
     "type": "linear",
     "character": "protagonist",
-    "on_finish_action": "change_scene:res://scenes/world/apartamento.tscn",
+    "on_finish_action": "call_group:world_transition:go_inside",
     "lines": [
       { "text": "Vou dar uma olhada lá em cima." }
     ]
