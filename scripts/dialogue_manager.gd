@@ -30,7 +30,7 @@ func _load_dialogue_file(file_name: String) -> void:
 	for entry in list:
 		_dialogues[entry["id"]] = entry
 
-func start(dialogue_id: String, file_name: String = "") -> void:
+func start(dialogue_id: String, file_name: String = "", speaker: Node2D = null) -> void:
 	if file_name != "":
 		_load_dialogue_file(file_name)
 	if not _dialogues.has(dialogue_id):
@@ -40,7 +40,7 @@ func start(dialogue_id: String, file_name: String = "") -> void:
 		push_error("DialogueBox not registered. Call DialogueManager.register_box(node).")
 		return
 	dialogue_started.emit()
-	_box.show_dialogue(_dialogues[dialogue_id])
+	_box.show_dialogue(_dialogues[dialogue_id], speaker)
 
 func next(next_id: String) -> void:
 	if not _dialogues.has(next_id):

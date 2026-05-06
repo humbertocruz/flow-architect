@@ -1,31 +1,103 @@
 [gd_scene format=3 uid="uid://bq5lkbptipxil"]
 
 [ext_resource type="Script" uid="uid://xmagp5dl0h1e" path="res://scripts/player.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://deg4lhkv62ulq" path="res://assets/sprites/teo.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cteowalk24sht" path="res://assets/sprites/teo_walk_spritesheet.png" id="2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("2")
-region = Rect2(0, 0, 295, 887)
+region = Rect2(0, 0, 291, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("2")
-region = Rect2(295, 0, 295, 887)
+region = Rect2(291, 0, 291, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2"]
 atlas = ExtResource("2")
-region = Rect2(590, 0, 295, 887)
+region = Rect2(582, 0, 291, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3"]
 atlas = ExtResource("2")
-region = Rect2(885, 0, 295, 887)
+region = Rect2(873, 0, 291, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4"]
 atlas = ExtResource("2")
-region = Rect2(1180, 0, 295, 887)
+region = Rect2(1164, 0, 291, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5"]
 atlas = ExtResource("2")
-region = Rect2(1475, 0, 299, 887)
+region = Rect2(1455, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = ExtResource("2")
+region = Rect2(1746, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+atlas = ExtResource("2")
+region = Rect2(2037, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8"]
+atlas = ExtResource("2")
+region = Rect2(2328, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9"]
+atlas = ExtResource("2")
+region = Rect2(2619, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10"]
+atlas = ExtResource("2")
+region = Rect2(2910, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11"]
+atlas = ExtResource("2")
+region = Rect2(3201, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12"]
+atlas = ExtResource("2")
+region = Rect2(3492, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13"]
+atlas = ExtResource("2")
+region = Rect2(3783, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14"]
+atlas = ExtResource("2")
+region = Rect2(4074, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15"]
+atlas = ExtResource("2")
+region = Rect2(4365, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16"]
+atlas = ExtResource("2")
+region = Rect2(4656, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17"]
+atlas = ExtResource("2")
+region = Rect2(4947, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18"]
+atlas = ExtResource("2")
+region = Rect2(5238, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_19"]
+atlas = ExtResource("2")
+region = Rect2(5529, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20"]
+atlas = ExtResource("2")
+region = Rect2(5820, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21"]
+atlas = ExtResource("2")
+region = Rect2(6111, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22"]
+atlas = ExtResource("2")
+region = Rect2(6402, 0, 291, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23"]
+atlas = ExtResource("2")
+region = Rect2(6693, 0, 291, 512)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_teo"]
 animations = [{
@@ -55,10 +127,64 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23")
 }],
 "loop": true,
 "name": &"walk_side",
-"speed": 10.0
+"speed": 18.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
@@ -75,7 +201,7 @@ avoidance_enabled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=742767803]
 position = Vector2(10, -26)
-scale = Vector2(0.35, 0.35)
+scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_teo")
 animation = &"idle"
 autoplay = "idle"

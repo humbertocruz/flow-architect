@@ -8,8 +8,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_volta"]
 size = Vector2(60, 80)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_piper"]
-size = Vector2(40, 60)
+[sub_resource type="NavigationPolygon" id="NavPoly_rua"]
+vertices = PackedVector2Array(1024, 600, 0, 600, 0, 350, 1024, 350)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 350, 1024, 350, 1024, 600, 0, 600)])
 
 [node name="Rua" type="Node2D"]
 
@@ -18,6 +20,7 @@ color = Color(0.06, 0.1, 0.22)
 size = Vector2(1024, 1024)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavPoly_rua")
 
 [node name="Interactables" type="Node2D" parent="."]
 

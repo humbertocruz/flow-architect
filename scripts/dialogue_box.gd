@@ -1,36 +1,65 @@
 extends CanvasLayer
 
-@onready var panel: Panel = $Panel
-@onready var portrait: TextureRect = $Panel/Portrait
-@onready var name_label: Label = $Panel/CharacterName
-@onready var text_label: RichTextLabel = $Panel/DialogueText
-@onready var continue_hint: Label = $Panel/ContinueHint
-@onready var choices_container: VBoxContainer = $Panel/Choices
+@onready var bubble: PanelContainer = $Bubble
+@onready var portrait_frame: Panel = %PortraitFrame
+@onready var portrait: TextureRect = %Portrait
+@onready var name_badge: PanelContainer = %NameBadge
+@onready var name_label: Label = %CharacterName
+@onready var text_label: RichTextLabel = %DialogueText
+@onready var continue_hint: Label = %ContinueHint
+@onready var choices_container: VBoxContainer = %Choices
 @onready var murmur_player: AudioStreamPlayer = $MurmurPlayer
 
 const CHOICE_BUTTON_SCENE = preload("res://scenes/ui/choice_button.tscn")
+const BUBBLE_OFFSET_Y := 90.0
+const BUBBLE_MARGIN := 12.0
 
 enum State { IDLE, TYPING, WAITING, TOPIC_MENU }
 
 var _state: State = State.IDLE
 var _current_data: Dictionary = {}
 var _current_line: Dictionary = {}
-var _queue: Array = []        # linhas pendentes na sessão atual
+var _queue: Array = []
 var _available_topics: Array = []
 var _after_queue_callback: Callable
 var _full_text: String = ""
 var _tween: Tween
+var _speaker: Node2D = null
 
 func _ready() -> void:
 	DialogueManager.register_box(self)
-	panel.gui_input.connect(_on_panel_input)
-	hide()
+	bubble.hide()
+	show()
+	bubble.gui_input.connect(_on_bubble_input)
+
+func _process(_delta: float) -> void:
+	if bubble.visible:
+		_reposition_bubble()
+
+func _reposition_bubble() -> void:
+	var vp := get_viewport()
+	var vsize := vp.get_visible_rect().size
+	var bsize := bubble.size
+	var target: Vector2
+	if _speaker:
+		var screen_pos: Vector2 = vp.get_canvas_transform() * _speaker.global_position
+		target = Vector2(
+			screen_pos.x - bsize.x * 0.5,
+			screen_pos.y - bsize.y - BUBBLE_OFFSET_Y
+		)
+	else:
+		target = Vector2((vsize.x - bsize.x) * 0.5, vsize.y * 0.25)
+	bubble.position = Vector2(
+		clampf(target.x, BUBBLE_MARGIN, vsize.x - bsize.x - BUBBLE_MARGIN),
+		clampf(target.y, BUBBLE_MARGIN, vsize.y - bsize.y - BUBBLE_MARGIN)
+	)
 
 # --- Ponto de entrada ---
 
-func show_dialogue(data: Dictionary) -> void:
+func show_dialogue(data: Dictionary, speaker: Node2D = null) -> void:
 	_current_data = data
-	show()
+	_speaker = speaker
+	bubble.show()
 	if data.get("type", "linear") == "topic_menu":
 		_start_topic_menu(data)
 	else:
@@ -39,7 +68,8 @@ func show_dialogue(data: Dictionary) -> void:
 # --- Linear ---
 
 func _on_linear_finished() -> void:
-	hide()
+	bubble.hide()
+	_speaker = null
 	_execute_action(_current_data.get("on_finish_action", ""))
 	DialogueManager.finish()
 
@@ -72,7 +102,9 @@ func _show_topic_menu() -> void:
 	text_label.text = ""
 	continue_hint.visible = false
 	name_label.text = ""
+	name_badge.visible = false
 	portrait.visible = false
+	portrait_frame.visible = false
 
 	for topic in _available_topics:
 		var btn = CHOICE_BUTTON_SCENE.instantiate()
@@ -80,7 +112,6 @@ func _show_topic_menu() -> void:
 		btn.pressed.connect(_on_topic_selected.bind(topic))
 		choices_container.add_child(btn)
 
-	# botão de saída sempre presente
 	var exit_btn = CHOICE_BUTTON_SCENE.instantiate()
 	exit_btn.text = _current_data.get("exit_label", "Tchau.")
 	exit_btn.pressed.connect(_on_exit_selected)
@@ -88,12 +119,9 @@ func _show_topic_menu() -> void:
 
 func _on_topic_selected(topic: Dictionary) -> void:
 	_clear_choices()
-	# remove o tópico da lista
 	_available_topics = _available_topics.filter(func(t): return t["id"] != topic["id"])
-	# desbloqueia novos tópicos
 	for unlock_id in topic.get("unlocks", []):
 		_unlock_topic(unlock_id)
-	# toca o exchange e volta para o menu
 	_play_lines(topic.get("exchange", []), _show_topic_menu)
 
 func _unlock_topic(topic_id: String) -> void:
@@ -113,10 +141,11 @@ func _on_exit_selected() -> void:
 		_finish_topic_menu()
 
 func _finish_topic_menu() -> void:
-	hide()
+	bubble.hide()
+	_speaker = null
 	DialogueManager.finish()
 
-# --- Engine de linhas (compartilhado entre linear e exchanges) ---
+# --- Engine de linhas ---
 
 func _play_lines(lines: Array, on_done: Callable) -> void:
 	_queue = lines.duplicate()
@@ -135,13 +164,17 @@ func _advance_queue() -> void:
 	_type_text(line.get("text", ""), char_data)
 
 func _setup_portrait(char_data: Dictionary) -> void:
-	name_label.text = char_data.get("name", "")
+	var char_name = char_data.get("name", "")
+	name_label.text = char_name
+	name_badge.visible = char_name != ""
 	var portrait_path = char_data.get("portrait", "")
 	if portrait_path != "":
 		portrait.texture = load(portrait_path)
 		portrait.visible = true
+		portrait_frame.visible = true
 	else:
 		portrait.visible = false
+		portrait_frame.visible = false
 
 func _type_text(text: String, char_data: Dictionary) -> void:
 	_state = State.TYPING
@@ -194,9 +227,10 @@ func _play_murmur() -> void:
 
 # --- Input ---
 
-func _on_panel_input(event: InputEvent) -> void:
+func _on_bubble_input(event: InputEvent) -> void:
 	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		return
+	get_viewport().set_input_as_handled()
 	match _state:
 		State.TYPING:
 			if _tween:

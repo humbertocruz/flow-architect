@@ -25,13 +25,12 @@ position = Vector2(1086, 362)
 texture = ExtResource("3")
 
 [node name="NavInterior" type="NavigationRegion2D" parent="." unique_id=300000001]
-position = Vector2(-27, -156)
+position = Vector2(-31, -181)
 navigation_polygon = SubResource("NavPoly_interior")
 
 [node name="Interactables" type="Node2D" parent="." unique_id=769593773]
 
 [node name="Torneira" type="Area2D" parent="Interactables" unique_id=578683510]
-visible = false
 position = Vector2(867, 316)
 script = ExtResource("5")
 
@@ -40,6 +39,7 @@ position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_torneira")
 
 [node name="Label" type="Label" parent="Interactables/Torneira" unique_id=924738009]
+visible = false
 offset_left = -30.0
 offset_top = -36.0
 offset_right = 90.0
@@ -48,7 +48,6 @@ text = "Torneira"
 horizontal_alignment = 1
 
 [node name="PortaSaida" type="Area2D" parent="Interactables" unique_id=1991811267]
-visible = false
 position = Vector2(1428, 335)
 script = ExtResource("6")
 
@@ -57,6 +56,7 @@ position = Vector2(-3, -30.5)
 shape = SubResource("RectangleShape2D_porta")
 
 [node name="Label" type="Label" parent="Interactables/PortaSaida" unique_id=787602746]
+visible = false
 offset_left = -10.0
 offset_top = -36.0
 offset_right = 90.0
@@ -65,7 +65,7 @@ text = "Saída"
 
 [node name="Player" parent="." unique_id=370869172 instance=ExtResource("1")]
 position = Vector2(414.99997, 382)
-scale = Vector2(1.1661363, 1.1661363)
+scale = Vector2(0.5012628, 0.5012628)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2146438217]
 visible = false
@@ -75,6 +75,5 @@ limit_right = 2172
 limit_bottom = 724
 
 [node name="DialogueBox" parent="." unique_id=1753132666 instance=ExtResource("2")]
-visible = false
 
 [node name="PipePuzzle" parent="." unique_id=78643958 instance=ExtResource("4")]
